@@ -1,0 +1,765 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px AppleMyungjo; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px AppleMyungjo; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 12.0px 'Apple Color Emoji'; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="ko"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;</span><span class="s2">🌡️</span><span class="s1"> 오늘 우리 반 마음 온도는 몇 도?&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS CDN --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Google Fonts: Jua (heading/buttons), Gowun Dodum (body/inputs) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Jua&amp;display=swap" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Lucide Icons --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Confetti Library for cute animations --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Gowun Dodum', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #fef9c3 0%, #ecfeff 50%, #e0f2fe 100%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.font-jua {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Jua', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes float {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>0%, 100% { transform: translateY(0px); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>50% { transform: translateY(-8px); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.animate-float {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>animation: float 4s ease-in-out infinite;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.no-scrollbar::-webkit-scrollbar {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.no-scrollbar {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>-ms-overflow-style: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scrollbar-width: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-bounce:active {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: scale(0.95);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="min-h-screen flex flex-col items-center justify-between p-4 md:p-6 overflow-x-hidden antialiased selection:bg-rose-200"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="w-full max-w-md bg-white/80 backdrop-blur-md rounded-[32px] shadow-xl shadow-sky-100/50 border border-white/60 p-6 flex-grow flex flex-col justify-between mb-24 transition-all duration-300"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Header --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="inline-block p-3 bg-rose-100 rounded-full mb-3 animate-float"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-4xl"&gt;</span><span class="s2">🌡️</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h1 class="font-jua text-2xl md:text-3xl text-slate-800 tracking-wide leading-tight"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>오늘 우리 반&lt;br&gt;마음 온도는 몇 도?</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-500 text-xs mt-2"&gt;오늘 내 기분을 솔직하게 선생님께 들려주세요 </span><span class="s2">✨</span><span class="s1">&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Navigation Tabs --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex p-1 bg-slate-100/80 rounded-2xl mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="tab-student" onclick="switchView('student')" class="flex-1 py-2.5 rounded-xl text-sm font-jua text-slate-700 bg-white shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i data-lucide="user" class="w-4 h-4"&gt;&lt;/i&gt; 학생 등록</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="tab-teacher" onclick="openTeacherAuthModal()" class="flex-1 py-2.5 rounded-xl text-sm font-jua text-slate-500 hover:text-slate-800 transition-all duration-200 flex items-center justify-center gap-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i data-lucide="lock" class="w-4 h-4"&gt;&lt;/i&gt; 선생님 대시보드</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- VIEW 1: STUDENT SUBMISSION FORM --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="view-student" class="space-y-6 flex-grow flex flex-col justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;form id="mind-form" onsubmit="submitForm(event)" class="space-y-6 flex-grow"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Name Input Box --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block font-jua text-base text-slate-700 flex items-center gap-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span&gt;</span><span class="s2">👤</span><span class="s1">&lt;/span&gt; 내 이름은 무엇인가요?</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-rose-400 text-sm font-sans"&gt;*필수&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="student-name" required placeholder="이름을 입력해 주세요!"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                           </span>class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-rose-300 focus:ring-4 focus:ring-rose-100 outline-none transition-all placeholder:text-slate-300 text-slate-700 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Mood Selector Box --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block font-jua text-base text-slate-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s2">🎨</span><span class="s1"> 지금 내 기분은 어떤가요?</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-rose-400 text-sm font-sans"&gt;*필수&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/label&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;!-- Mood Option Grid --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-5 gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- </span><span class="s2">😄</span><span class="s1"> 아주 좋음 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="selectMood('excellent')" id="mood-excellent"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>class="mood-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-slate-100 bg-slate-50/50 hover:bg-emerald-50/50 transition-all duration-200 group gap-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-3xl transition-transform group-hover:scale-110"&gt;</span><span class="s2">😄</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[10px] text-slate-500 font-medium whitespace-nowrap"&gt;아주 좋음&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- </span><span class="s2">😊</span><span class="s1"> 좋음 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="selectMood('good')" id="mood-good"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>class="mood-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-slate-100 bg-slate-50/50 hover:bg-amber-50/50 transition-all duration-200 group gap-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-3xl transition-transform group-hover:scale-110"&gt;</span><span class="s2">😊</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[10px] text-slate-500 font-medium whitespace-nowrap"&gt;좋음&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- </span><span class="s2">😐</span><span class="s1"> 보통 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="selectMood('normal')" id="mood-normal"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>class="mood-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-slate-100 bg-slate-50/50 hover:bg-blue-50/50 transition-all duration-200 group gap-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-3xl transition-transform group-hover:scale-110"&gt;</span><span class="s2">😐</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[10px] text-slate-500 font-medium whitespace-nowrap"&gt;보통&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- </span><span class="s2">😕</span><span class="s1"> 조금 흐림 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="selectMood('cloudy')" id="mood-cloudy"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>class="mood-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-slate-100 bg-slate-50/50 hover:bg-indigo-50/50 transition-all duration-200 group gap-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-3xl transition-transform group-hover:scale-110"&gt;</span><span class="s2">😕</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[10px] text-slate-500 font-medium whitespace-nowrap"&gt;조금 흐림&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- </span><span class="s2">😭</span><span class="s1"> 도움이 필요해요 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="selectMood('help')" id="mood-help"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>class="mood-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-slate-100 bg-slate-50/50 hover:bg-rose-50/50 transition-all duration-200 group gap-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-3xl transition-transform group-hover:scale-110"&gt;</span><span class="s2">😭</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[10px] text-rose-500 font-semibold whitespace-nowrap leading-tight"&gt;도움필요&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;!-- Hidden field for active selection --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;input type="hidden" id="selected-mood-val" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- One-line Message Box --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block font-jua text-base text-slate-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s2">✍️</span><span class="s1"> 선생님에게 하고 싶은 한 줄 이야기 &lt;span class="text-slate-400 font-sans text-xs"&gt;(선택)&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;textarea id="student-message" rows="3" placeholder="기분 좋은 일, 고민되는 일 등 아무 이야기나 남겨주세요."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-rose-300 focus:ring-4 focus:ring-rose-100 outline-none transition-all placeholder:text-slate-300 text-slate-700 text-sm resize-none"&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button type="submit" form="mind-form" class="btn-bounce w-full py-4 bg-gradient-to-r from-rose-400 to-amber-300 hover:from-rose-500 hover:to-amber-400 text-white font-jua text-lg rounded-2xl shadow-md hover:shadow-lg hover:shadow-rose-100/50 transition-all duration-200 flex items-center justify-center gap-2 mt-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>마음 배달하기 </span><span class="s2">🚀</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- VIEW 2: TEACHER DASHBOARD --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="view-teacher" class="hidden space-y-6 flex-grow flex flex-col"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Summary Card --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="bg-gradient-to-tr from-slate-50 to-indigo-50/50 rounded-2xl p-4 border border-indigo-100/50 space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-jua text-slate-700 text-base"&gt;</span><span class="s2">🏫</span><span class="s1"> 우리 반 온도 요약&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button onclick="updateDashboard()" class="p-1 text-slate-400 hover:text-indigo-600 transition-colors" title="새로고침"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="rotate-cw" class="w-4 h-4" id="refresh-icon"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span id="dashboard-count" class="text-xs bg-indigo-100 text-indigo-700 font-jua px-2.5 py-1 rounded-full"&gt;참여: 0명&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;!-- Thermometer Graphic --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="relative w-10 h-32 bg-slate-200 rounded-full border border-slate-300 flex flex-col justify-end p-1 shadow-inner"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="thermometer-bar" class="w-full bg-gradient-to-t from-blue-400 via-amber-400 to-rose-400 rounded-full transition-all duration-700 shadow-sm" style="height: 0%"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- Bulb --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-12 bg-rose-500 rounded-full border border-slate-300 flex items-center justify-center shadow-md"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-white text-xs font-jua" id="bulb-temp"&gt;0°&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;!-- Stats Details --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex-grow space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xs text-slate-400"&gt;평균 마음 온도&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-baseline gap-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span id="avg-temp-text" class="text-3xl font-jua text-slate-800"&gt;0&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="text-lg font-jua text-rose-500"&gt;°C&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs text-slate-600 leading-relaxed"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span id="classroom-status"&gt;아직 마음 온도가 입력되지 않았어요! 기다리고 있어요 </span><span class="s2">🥰</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Danger Alert for "Help" submissions --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="help-alert-box" class="hidden p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-2.5 text-rose-700 text-xs"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-lg"&gt;</span><span class="s2">🚨</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;strong class="font-jua"&gt;선생님의 따뜻한 손길이 필요해요!&lt;/strong&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div id="help-student-names" class="text-[11px] text-rose-600 mt-0.5"&gt;도움 필요 학생: 없음&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Grid: Mood Distribution --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h4 class="font-jua text-slate-600 text-xs"&gt;</span><span class="s2">📊</span><span class="s1"> 기분별 학생 수&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-5 gap-1.5 text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-emerald-50 rounded-xl p-1.5 border border-emerald-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-base"&gt;</span><span class="s2">😄</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="cnt-excellent" class="text-xs font-jua text-emerald-700 mt-1"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-amber-50 rounded-xl p-1.5 border border-amber-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-base"&gt;</span><span class="s2">😊</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="cnt-good" class="text-xs font-jua text-amber-700 mt-1"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-blue-50 rounded-xl p-1.5 border border-blue-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-base"&gt;</span><span class="s2">😐</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="cnt-normal" class="text-xs font-jua text-blue-700 mt-1"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-indigo-50 rounded-xl p-1.5 border border-indigo-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-base"&gt;</span><span class="s2">😕</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="cnt-cloudy" class="text-xs font-jua text-indigo-700 mt-1"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-rose-50 rounded-xl p-1.5 border border-rose-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-base"&gt;</span><span class="s2">😭</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="cnt-help" class="text-xs font-jua text-rose-700 mt-1"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Student Submissions Log --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-2 flex-grow flex flex-col"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-jua text-slate-600 text-xs"&gt;</span><span class="s2">📋</span><span class="s1"> 수합된 마음 리스트 (실시간 API 동기화)&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button onclick="downloadExcel()" class="text-[10px] text-emerald-600 hover:text-emerald-700 font-medium transition-colors flex items-center gap-1 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="download" class="w-3.5 h-3.5"&gt;&lt;/i&gt; 엑셀 저장</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button onclick="clearAllDataConfirm()" class="text-[10px] text-rose-500 hover:text-rose-600 font-medium transition-colors flex items-center gap-1 bg-rose-50 px-2 py-1 rounded-lg border border-rose-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="trash-2" class="w-3.5 h-3.5"&gt;&lt;/i&gt; 전체 비우기</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Scrollable Container --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="dashboard-list" class="space-y-2 max-h-52 overflow-y-auto no-scrollbar pr-1 flex-grow"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;!-- Cards will be populated dynamically --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Cute Footer Brand --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;footer class="text-center pb-4 text-[10px] text-slate-400 space-y-1 mt-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;© 2026 우리 반 아침 마음 온도계 </span><span class="s2">🌡️</span><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;아이들의 마음의 소리를 귀담아듣는 따뜻한 소통공간&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Global Loading Spinner Overlay --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="loading-overlay" class="fixed inset-0 bg-slate-900/20 backdrop-blur-[2px] flex items-center justify-center z-[100] hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white/95 p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="w-6 h-6 border-4 border-rose-400 border-t-transparent rounded-full animate-spin"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="font-jua text-sm text-slate-700"&gt;스프레드시트 동기화 중...&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- MODAL 1: SUCCESS NOTIFICATION MODAL --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="modal-success" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden transition-all duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-[32px] max-w-sm w-full p-6 text-center shadow-2xl border border-rose-50 scale-95 transform transition-transform duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4 animate-float"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-3xl"&gt;</span><span class="s2">🚀</span><span class="s1">&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-jua text-slate-800 text-xl mb-2"&gt;마음 배달 성공!&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 text-sm leading-relaxed mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>마음이 무사히 배달되었습니다!&lt;br&gt;오늘도 좋은 하루 보내요 </span><span class="s2">🌸</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeModal('modal-success')" class="btn-bounce w-full py-3 bg-gradient-to-r from-rose-400 to-amber-300 text-white font-jua text-base rounded-2xl shadow-md hover:shadow-lg transition-all duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>기분 좋게 시작하기 </span><span class="s2">😊</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- MODAL 2: TEACHER AUTHENTICATION MODAL --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="modal-auth" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden transition-all duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-[32px] max-w-sm w-full p-6 text-center shadow-2xl border border-indigo-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="w-16 h-16 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i data-lucide="lock" class="w-8 h-8 text-indigo-500"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-jua text-slate-800 text-lg mb-2"&gt;선생님 전용 공간입니다&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-500 text-xs mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>대시보드 조회를 위한 비밀번호를 입력해 주세요.&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-slate-400"&gt;(체험용 비밀번호: &lt;strong class="text-indigo-500"&gt;1234&lt;/strong&gt;)&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="password" id="auth-password" placeholder="비밀번호 입력"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                       </span>class="w-full text-center px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50 outline-none text-slate-700 text-sm"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="auth-error-msg" class="hidden text-rose-500 text-xs"&gt;비밀번호가 일치하지 않아요! </span><span class="s2">😢</span><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="closeModal('modal-auth')" class="flex-1 py-3 bg-slate-100 text-slate-600 font-jua text-sm rounded-xl hover:bg-slate-200 transition-all"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>취소</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="verifyTeacherPassword()" class="flex-1 py-3 bg-indigo-500 text-white font-jua text-sm rounded-xl hover:bg-indigo-600 transition-all shadow-md shadow-indigo-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>확인</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- MODAL 3: CONFIRM DELETE ALL MODAL --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="modal-confirm-delete" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden transition-all duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-[32px] max-w-sm w-full p-6 text-center shadow-2xl border border-rose-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i data-lucide="alert-triangle" class="w-8 h-8 text-rose-500"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-jua text-slate-800 text-lg mb-2"&gt;정말 비우시겠어요?&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-500 text-xs leading-relaxed mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>오늘 연동된 구글 스프레드시트의 모든 데이터가 한꺼번에 삭제되며 되돌릴 수 없습니다. 정말 비우시겠습니까?</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal('modal-confirm-delete')" class="flex-1 py-3 bg-slate-100 text-slate-600 font-jua text-sm rounded-xl hover:bg-slate-200 transition-all"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>돌아가기</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onclick="clearAllData()" class="flex-1 py-3 bg-rose-500 text-white font-jua text-sm rounded-xl hover:bg-rose-600 transition-all shadow-md shadow-rose-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>모두 삭제</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// ==========================================</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// </span><span class="s2">⚠️</span><span class="s1"> [필수 설정] 구글 웹앱 배포 완료 후 받은 URL을 아래에 정확하게 복사해 붙여넣으세요!</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// ==========================================</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5vMMSOqrbiasr5CwhX9q9jdB02PVecBPbAKj81xt2S7tsfSjBXOfPb16CJIgx8FqRLg/exec";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 전역 데이터 캐시용 변수</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let globalSubmissions = [];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Lucide Icon 활성화</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>lucide.createIcons();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 기분 상세 사양 구조 매핑</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const moodSpecs = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>excellent: { emoji: "</span><span class="s2">😄</span><span class="s1">", text: "아주 좋음", colorClass: "border-emerald-400 bg-emerald-50 text-emerald-700 ring-emerald-100", score: 100 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>good: { emoji: "</span><span class="s2">😊</span><span class="s1">", text: "좋음", colorClass: "border-amber-400 bg-amber-50 text-amber-700 ring-amber-100", score: 80 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>normal: { emoji: "</span><span class="s2">😐</span><span class="s1">", text: "보통", colorClass: "border-blue-400 bg-blue-50 text-blue-700 ring-blue-100", score: 50 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cloudy: { emoji: "</span><span class="s2">😕</span><span class="s1">", text: "조금 흐림", colorClass: "border-indigo-400 bg-indigo-50 text-indigo-700 ring-indigo-100", score: 30 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>help: { emoji: "</span><span class="s2">😭</span><span class="s1">", text: "도움필요", colorClass: "border-rose-400 bg-rose-50 text-rose-700 ring-rose-100", score: 10 }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 스프레드시트에 저장된 역매칭 값 정의</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const sheetLabelToKey = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>'</span><span class="s2">😄</span><span class="s1"> 아주 좋음': 'excellent',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>'</span><span class="s2">😊</span><span class="s1"> 좋음': 'good',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>'</span><span class="s2">😐</span><span class="s1"> 보통': 'normal',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>'</span><span class="s2">😕</span><span class="s1"> 조금 흐림': 'cloudy',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>'</span><span class="s2">😭</span><span class="s1"> 도움이 필요해요': 'help'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// VIEW NAVIGATION</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function switchView(view) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const tabStudent = document.getElementById('tab-student');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const tabTeacher = document.getElementById('tab-teacher');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const viewStudent = document.getElementById('view-student');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const viewTeacher = document.getElementById('view-teacher');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (view === 'student') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>viewStudent.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>viewTeacher.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tabStudent.className = "flex-1 py-2.5 rounded-xl text-sm font-jua text-slate-700 bg-white shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tabTeacher.className = "flex-1 py-2.5 rounded-xl text-sm font-jua text-slate-500 hover:text-slate-800 transition-all duration-200 flex items-center justify-center gap-1.5";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else if (view === 'teacher') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>viewStudent.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>viewTeacher.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tabStudent.className = "flex-1 py-2.5 rounded-xl text-sm font-jua text-slate-500 hover:text-slate-800 transition-all duration-200 flex items-center justify-center gap-1.5";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tabTeacher.className = "flex-1 py-2.5 rounded-xl text-sm font-jua text-slate-700 bg-white shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5";</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 대시보드 화면 진입 시 실시간 데이터 로드</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>updateDashboard();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// TEACHER PASSWORD DIALOG</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function openTeacherAuthModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!document.getElementById('view-teacher').classList.contains('hidden')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>switchView('student');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('auth-password').value = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('auth-error-msg').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>showModal('modal-auth');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function verifyTeacherPassword() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const pwInput = document.getElementById('auth-password').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (pwInput === "1234") {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>closeModal('modal-auth');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>switchView('teacher');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const errMsg = document.getElementById('auth-error-msg');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>errMsg.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// FORM SELECTION LOGIC</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function selectMood(moodKey) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.mood-btn').forEach(btn =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.className = "mood-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-slate-100 bg-slate-50/50 hover:bg-slate-100 transition-all duration-200 group gap-1";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const activeBtn = document.getElementById(`mood-${moodKey}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const spec = moodSpecs[moodKey];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>activeBtn.className = `mood-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 ${spec.colorClass} ring-4 transition-all duration-200 scale-105 shadow-sm group gap-1`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('selected-mood-val').value = moodKey;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function setGlobalLoading(isLoading) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const overlay = document.getElementById('loading-overlay');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (isLoading) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>overlay.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>overlay.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// HANDLE SUBMISSION via fetch API (POST)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function submitForm(event) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>event.preventDefault();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const nameInput = document.getElementById('student-name');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const moodInput = document.getElementById('selected-mood-val');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const msgInput = document.getElementById('student-message');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const name = nameInput.value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const mood = moodInput.value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const message = msgInput.value.trim();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!name) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!mood) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const moodArea = document.getElementById('selected-mood-val').parentElement;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>moodArea.classList.add('animate-bounce');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; moodArea.classList.remove('animate-bounce'), 800);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (SCRIPT_URL === "여기에 구글 웹앱 URL 붙여넣기" || !SCRIPT_URL) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>alert("구글 웹앱 SCRIPT_URL 주소가 설정되지 않았습니다. 코드를 확인해 주세요!");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 로딩 오버레이 작동 시작</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setGlobalLoading(true);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// API 호출 설계 (CORS 우회를 위해 text/plain 헤더를 활용한 simple request 포맷 사용)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fetch(SCRIPT_URL, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>method: "POST",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>headers: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Content-Type": "text/plain"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>body: JSON.stringify({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>name: name,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>mood: mood,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>message: message</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.then(res =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (!res.ok) throw new Error("서버와의 접속이 불안정합니다.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return res.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.then(response =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setGlobalLoading(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (response &amp;&amp; response.success) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>onSubmitSuccess();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>alert("배달에 실패했습니다: " + (response.error || "알 수 없는 에러"));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.catch(err =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setGlobalLoading(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>alert("통신 연결에 실패했습니다: " + err.message);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function onSubmitSuccess() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 입력창 완전 세척 초기화</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('student-name').value = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('student-message').value = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('selected-mood-val').value = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.mood-btn').forEach(btn =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.className = "mood-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-slate-100 bg-slate-50/50 hover:bg-slate-100 transition-all duration-200 group gap-1";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 미니 종이폭죽 팡파레 작동</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>triggerConfetti();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 귀여운 축하 팝업창 활성화</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>showModal('modal-success');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// RE-CALCULATE AND UPDATE DASHBOARD (GET)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function updateDashboard() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const refreshIcon = document.getElementById('refresh-icon');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (refreshIcon) refreshIcon.classList.add('animate-spin');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (SCRIPT_URL === "여기에 구글 웹앱 URL 붙여넣기" || !SCRIPT_URL) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (refreshIcon) refreshIcon.classList.remove('animate-spin');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 로컬 가상 테스팅용 기본 더미 데이터 로드</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const simulatedData = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ timestamp: "오전 08:35", name: "김민수", mood: "</span><span class="s2">😄</span><span class="s1"> 아주 좋음", message: "체육 시간 피구가 너무나 기대돼요!" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ timestamp: "오전 08:38", name: "이서연", mood: "</span><span class="s2">😊</span><span class="s1"> 좋음", message: "컨디션이 아주 좋습니다!" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ timestamp: "오전 08:42", name: "박준우", mood: "</span><span class="s2">😐</span><span class="s1"> 보통", message: "" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ timestamp: "오전 08:45", name: "최다은", mood: "</span><span class="s2">😭</span><span class="s1"> 도움이 필요해요", message: "학교 오는 길에 살짝 다쳤어요 ㅠㅠ" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>renderDashboard(simulatedData);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fetch(SCRIPT_URL)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.then(res =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (!res.ok) throw new Error("서버에서 정보를 가져오는 데 실패했습니다.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return res.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.then(response =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (refreshIcon) refreshIcon.classList.remove('animate-spin');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (response &amp;&amp; response.success) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>renderDashboard(response.data);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>alert("데이터를 가져오는 도중 오류가 발생했습니다: " + (response.error || "알 수 없음"));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.catch(err =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (refreshIcon) refreshIcon.classList.remove('animate-spin');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>alert("연결 지연 혹은 통신 중 에러가 발생했습니다: " + err.message);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function renderDashboard(submissions) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 엑셀 다운로드 공유 변수에 저장</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>globalSubmissions = submissions;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const countEl = document.getElementById('dashboard-count');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const barEl = document.getElementById('thermometer-bar');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const bulbEl = document.getElementById('bulb-temp');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const avgTextEl = document.getElementById('avg-temp-text');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const statusEl = document.getElementById('classroom-status');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const listContainer = document.getElementById('dashboard-list');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>countEl.textContent = `참여: ${submissions.length}명`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const counts = { excellent: 0, good: 0, normal: 0, cloudy: 0, help: 0 };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let totalScore = 0;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>listContainer.innerHTML = "";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!submissions || submissions.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>avgTextEl.textContent = "0";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>bulbEl.textContent = "0°";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>barEl.style.height = "0%";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>statusEl.textContent = "아직 마음 온도가 입력되지 않았어요! 기다리고 있어요 </span><span class="s2">🥰</span><span class="s1">";</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>listContainer.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-col items-center justify-center py-12 text-slate-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="inbox" class="w-8 h-8 mb-2"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xs"&gt;첫 등교 소식을 기다립니다&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>lucide.createIcons();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('help-alert-box').classList.add('hidden');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>for (const key in counts) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>document.getElementById(`cnt-${key}`).textContent = "0";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const helpStudents = [];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>submissions.forEach(item =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const moodKey = sheetLabelToKey[item.mood] || 'normal';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const spec = moodSpecs[moodKey];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>counts[moodKey] = (counts[moodKey] || 0) + 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>totalScore += spec.score;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (moodKey === 'help') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>helpStudents.push(item.name);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const moodColorTheme = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>excellent: 'bg-emerald-50 text-emerald-700 border-emerald-100',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>good: 'bg-amber-50 text-amber-700 border-amber-100',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>normal: 'bg-blue-50 text-blue-700 border-blue-100',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>cloudy: 'bg-indigo-50 text-indigo-700 border-indigo-100',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>help: 'bg-rose-50 text-rose-700 border-rose-200'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}[moodKey];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const cardHtml = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="p-3 bg-white border border-slate-100 rounded-2xl flex flex-col gap-2 shadow-sm relative overflow-hidden transition-all hover:border-slate-200 animate-fadeIn"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="font-jua text-sm text-slate-700"&gt;${item.name}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="px-2 py-0.5 text-[10px] rounded-full font-medium ${moodColorTheme} border"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>${item.mood}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[9px] text-slate-300"&gt;${item.timestamp}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>${item.message ? `&lt;p class="text-xs text-slate-500 leading-relaxed bg-slate-50/50 p-2 rounded-xl border border-slate-100/50"&gt;${item.message}&lt;/p&gt;` : `&lt;span class="text-[10px] text-slate-300 italic"&gt;남긴 이야기가 없습니다.&lt;/span&gt;`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>listContainer.insertAdjacentHTML('beforeend', cardHtml);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 현황 카운터 업데이트</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for (const key in counts) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById(`cnt-${key}`).textContent = counts[key];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const avgTemp = Math.round(totalScore / submissions.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>avgTextEl.textContent = avgTemp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>bulbEl.textContent = `${avgTemp}°`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>barEl.style.height = `${avgTemp}%`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (avgTemp &gt;= 80) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>statusEl.textContent = "우리 반 마음 온도는 맑고 활짝 피었어요! 대만족입니다! </span><span class="s2">🌸☀️</span><span class="s1">";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else if (avgTemp &gt;= 60) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>statusEl.textContent = "잔잔하고 부드러운 순풍이 불고 있어요. 다정한 하루예요 </span><span class="s2">🍃</span><span class="s1">";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else if (avgTemp &gt;= 40) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>statusEl.textContent = "다소 가라앉은 기분을 느끼는 친구들이 있어요. 서로 격려해 봐요 </span><span class="s2">☁️</span><span class="s1">";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>statusEl.textContent = "도움의 손길이나 관심이 필요한 흐린 마음에 귀를 기울여 주세요 </span><span class="s2">☔</span><span class="s1">";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const alertBox = document.getElementById('help-alert-box');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (helpStudents.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>alertBox.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('help-student-names').textContent = `도움 필요 학생: ${helpStudents.join(', ')}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>alertBox.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// EXPORT DATA TO CSV (EXCEL FRIENDLY WITH UTF-8 BOM)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function downloadExcel() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!globalSubmissions || globalSubmissions.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>alert("다운로드할 데이터가 존재하지 않습니다.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let csvContent = "\uFEFF"; // 한글 깨짐 방지용 BOM 적용</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>csvContent += "제출 시간,이름,오늘의 기분,선생님께 남기는 메시지\r\n";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>globalSubmissions.forEach(item =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 이중 따옴표 이스케이프 및 쉼표 구분자 처리</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const rowTime = `"${item.timestamp.replace(/"/g, '""')}"`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const rowName = `"${item.name.replace(/"/g, '""')}"`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const rowMood = `"${item.mood.replace(/"/g, '""')}"`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const rowMsg = `"${item.message.replace(/"/g, '""')}"`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>csvContent += `${rowTime},${rowName},${rowMood},${rowMsg}\r\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const url = URL.createObjectURL(blob);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const link = document.createElement("a");</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 날짜 기반 파일 이름 자동 산출</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const todayStr = new Date().toISOString().split('T')[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>link.setAttribute("href", url);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>link.setAttribute("download", `우리반_마음_온도계_${todayStr}.csv`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.body.appendChild(link);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>link.click();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.body.removeChild(link);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// CONFIRM DELETE</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function clearAllDataConfirm() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>showModal('modal-confirm-delete');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function clearAllData() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>closeModal('modal-confirm-delete');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (SCRIPT_URL === "여기에 구글 웹앱 URL 붙여넣기" || !SCRIPT_URL) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>alert("연동 주소가 비어있습니다. 로컬 테스트 모드이므로 화면 리스트만 임시 초기화합니다.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>renderDashboard([]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setGlobalLoading(true);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// API 호출 설계 (action=clear 쿼리를 통해 GET 수신)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fetch(`${SCRIPT_URL}?action=clear`)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.then(res =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (!res.ok) throw new Error("전체 비우기 명령 전달에 실패했습니다.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return res.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.then(response =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setGlobalLoading(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (response &amp;&amp; response.success) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>updateDashboard();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>alert("비우기 처리 중 서버 에러: " + (response.error || "알 수 없는 에러"));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.catch(err =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setGlobalLoading(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>alert("네트워크 통신 중 오류가 발생했습니다: " + err.message);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// DIALOG HELPER FUNCTIONS</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function showModal(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const m = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>m.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>m.classList.remove('bg-slate-900/0');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>m.classList.add('bg-slate-900/40');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>m.firstElementChild.className = m.firstElementChild.className.replace('scale-95', 'scale-100');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}, 10);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function closeModal(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const m = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>m.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>m.firstElementChild.className = m.firstElementChild.className.replace('scale-100', 'scale-95');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// CELEBRATION CONFETTI</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function triggerConfetti() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const count = 120;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const defaults = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>origin: { y: 0.7 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>colors: ['#fecdd3', '#fef08a', '#bfdbfe', '#a7f3d0', '#f5d0fe']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>function fire(particleRatio, opts) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>confetti(Object.assign({}, defaults, opts, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>particleCount: Math.floor(count * particleRatio)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fire(0.25, { spread: 26, startVelocity: 55 });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fire(0.2, { spread: 60 });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fire(0.1, { spread: 120, startVelocity: 45 });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
